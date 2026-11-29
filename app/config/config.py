@@ -163,16 +163,10 @@ class Settings:
                 raise ValueError("GOOGLE_API_KEY required for google models")
         if "groq" in (self.llm_provider, self.chat_provider) and not self.groq_api_key:
             raise ValueError("GROQ_API_KEY required for Groq model")
-<<<<<<< HEAD
-        # Hugging Face token validation is currently commented out
-        ##if self.embedding_provider == "huggingface" and not self.huggingface_token:
-        ##    raise ValueError("HF_TOKEN or HUGGINGFACEHUB_API_TOKEN required for Hugging Face inference")
-=======
         if "openai" in (self.llm_provider, self.chat_provider) and not self.openai_api_key:
             raise ValueError("OPENAI_API_KEY required for OpenAI models")
-        if self.embedding_provider == "huggingface" and not self.huggingface_token:
-            raise ValueError("HF_TOKEN or HUGGINGFACEHUB_API_TOKEN required for Hugging Face inference")
->>>>>>> upstream/master
+       # if self.embedding_provider == "huggingface" and not self.huggingface_token:
+       #    raise ValueError("HF_TOKEN or HUGGINGFACEHUB_API_TOKEN required for Hugging Face inference")
         limits = (
             self.max_upload_mb,
             self.max_pages,
